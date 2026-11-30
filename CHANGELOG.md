@@ -3,6 +3,13 @@
 All notable changes to the BreachSpider Python SDK. This project follows [Semantic Versioning](https://semver.org/);
 while the major version is 0, a minor release may include behavior changes, and they are listed first.
 
+## 0.5.2 (2026-11-30)
+
+### Changed
+- Documentation only: the README links the trial form (https://breachspider.com/developers/start) directly, the
+  vendor example comment shows the name the API returns (`Schneider Electric`), and PyPI shows "Homepage" (the
+  developer page) and "Free trial" links. No code changes.
+
 ## 0.5.1 (2026-11-12)
 
 ### Fixed

@@ -37,7 +37,7 @@ bs = breachspider.Client.demo()
 
 # Find a vendor. Read the slug from the response, never hand-craft it.
 vendor = bs.catalog.vendor("schneider electric")
-print(vendor.id, vendor.name, vendor.slug)   # 11529 Schneider-Electric schneider-electric
+print(vendor.id, vendor.name, vendor.slug)   # 11529 Schneider Electric schneider-electric
 
 # List that vendor's products, each with a CVE count.
 for product in bs.catalog.products(vendor_id=vendor.id)[:3]:
@@ -52,8 +52,8 @@ for cve in bs.cves.by_vendor(vendor.slug, severity="CRITICAL", kev=True):
 ## Authentication
 
 Use a real API key (`bs_live_…`) for production. Start a free trial key at
-[breachspider.com/developers](https://breachspider.com/developers), or ask about partner keys through "Talk to us" on
-the same page. Organizations with dashboard access can also create keys under **Integrations → API Keys**.
+[breachspider.com/developers/start](https://breachspider.com/developers/start), or ask about partner keys through
+"Talk to us" on [breachspider.com/developers](https://breachspider.com/developers). Organizations with dashboard access can also create keys under **Integrations → API Keys**.
 
 ```python
 import os
