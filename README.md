@@ -11,11 +11,17 @@ HTTP client.
   wait the API asks for; errors marked not retryable are raised at once.
 - Typed exceptions that surface the API's own helpful error messages.
 - The API key is never printed, logged, or included in an exception.
-- **New in 0.3.0:** cited source references on every CVE: vendor advisories, government ICS advisories and the
-  CVE.org record. See the [changelog](CHANGELOG.md).
-- **New in 0.2.0:** asset correlation (API v1) and Windows patch level (API v2), with the
-  exposure-priority ranking, fix groups and fix plans. See the [changelog](CHANGELOG.md): the API's default
-  CVE order changed to `priority`.
+- **0.5.x:** a 90 s minimum timeout for device checks, a POST that times out is not retried
+  (`RequestTimeoutError`, send smaller batches), and per-request timeouts. Web app routes that are not part of the
+  documented API (`watchlist`, `reports`, tickets) are deprecated.
+- **0.4.0:** asynchronous batch jobs (`client.batches`) for up to 5,000 devices or 1,000 Windows hosts.
+- **0.3.x:** cited source references on every CVE (vendor advisories, government ICS advisories, the CVE.org
+  record), stateless Windows checks, `status_hash` for cheap repeat checks, and retries that follow the API's
+  retry guidance.
+- **0.2.0:** asset correlation (API v1) and Windows patch level (API v2), with the exposure-priority ranking,
+  fix groups and fix plans.
+
+Full details for every release: [changelog](CHANGELOG.md).
 
 ## Install
 
