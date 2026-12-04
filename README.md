@@ -55,6 +55,11 @@ for cve in bs.cves.by_vendor(vendor.slug, severity="CRITICAL", kev=True):
     break   # (the loop would page through all of them)
 ```
 
+## Free trial and plans
+
+[Start a free 14-day trial](https://breachspider.com/developers/start?from=github-python): 750 device checks, no card needed.
+Monthly plans cover every integration: [see plans and pricing](https://breachspider.com/developers/pricing).
+
 ## Authentication
 
 Use a real API key (`bs_live_…`) for production. Start a free trial key at
