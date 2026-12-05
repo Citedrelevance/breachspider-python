@@ -1,5 +1,7 @@
 # BreachSpider Python SDK
 
+<p align="center"><img src="https://raw.githubusercontent.com/Citedrelevance/breachspider-python/main/assets/breachspider-logo-800w.jpg" alt="BreachSpider logo" width="400" height="225"></p>
+
 Official Python client for the [BreachSpider](https://breachspider.com) ICS/OT
 CVE intelligence API. Go from zero to working queries in about ten seconds from
 clone to first query (most of it `pip install`) instead of writing your own
