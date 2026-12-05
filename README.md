@@ -55,6 +55,8 @@ for cve in bs.cves.by_vendor(vendor.slug, severity="CRITICAL", kev=True):
     break   # (the loop would page through all of them)
 ```
 
+Not using Python? Try the API in the [BreachSpider Postman workspace](https://www.postman.com/breachspider-2399310/breachspider-api).
+
 ## Free trial and plans
 
 [Start a free 14-day trial](https://breachspider.com/developers/start?from=github-python): 750 device checks, no card needed.
