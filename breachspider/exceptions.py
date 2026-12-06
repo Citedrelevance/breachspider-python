@@ -165,11 +165,25 @@ class InsufficientScopeError(ForbiddenError):
 
 
 class ScopeError(ForbiddenError):
-    """403 PARTNER_SCOPE or TRIAL_SCOPE -- this key cannot call this endpoint.
+    """403 PARTNER_SCOPE, TRIAL_SCOPE or INTEGRATION_SCOPE -- this key cannot call this endpoint.
 
-    Retrying will not help; a key with a wider scope is needed. :attr:`code`
-    says which kind of key refused the call.
+    Retrying will not help. :attr:`code` says which kind of key refused the call. For integration testing keys
+    (``INTEGRATION_SCOPE``), :attr:`reason` says what to change:
+
+    * ``"route_not_included"`` -- the action is not part of integration testing (``action`` is ``contact_us``);
+    * ``"key_read_only"`` -- the key is read-only but the account has read-write access: create a read-write key
+      (``action`` is ``use_different_key``);
+    * ``"account_read_only"`` -- the account's integration access is read-only (``action`` is ``contact_us``).
+
+    ``ScopeError`` is a subclass of :class:`ForbiddenError`, so ``except ForbiddenError`` still catches it.
     """
+
+    CODES = ("PARTNER_SCOPE", "TRIAL_SCOPE", "INTEGRATION_SCOPE")
+
+    @property
+    def reason(self) -> "Optional[str]":
+        """Why an integration testing key was refused (``None`` for other scope errors, or an older API)."""
+        return self.detail.get("reason") if isinstance(self.detail, dict) else None
 
 
 class TrialEndedError(ForbiddenError):

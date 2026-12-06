@@ -3,6 +3,19 @@
 All notable changes to the BreachSpider Python SDK. This project follows [Semantic Versioning](https://semver.org/);
 while the major version is 0, a minor release may include behavior changes, and they are listed first.
 
+## 0.5.3 (2026-12-06)
+
+### Changed
+- A 403 `INTEGRATION_SCOPE` (an integration testing key calling an action that is not included) now raises
+  `ScopeError`, like `PARTNER_SCOPE` and `TRIAL_SCOPE`. It used to raise a plain `ForbiddenError`. `ScopeError` is a
+  subclass of `ForbiddenError`, so existing `except ForbiddenError` code still catches it.
+
+### Added
+- `ScopeError.reason`: for integration testing keys, `route_not_included` (the action is not part of integration
+  testing), `key_read_only` (make a read-write key) or `account_read_only` (ask for read-write access). `None` for
+  other scope errors.
+- README: an "Integration testing keys" section with the limits, the SDK calls that work and what is not included.
+
 ## 0.5.2 (2026-11-30)
 
 ### Changed

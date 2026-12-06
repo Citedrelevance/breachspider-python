@@ -82,6 +82,24 @@ print(bs)   # key is redacted: <breachspider.Client base_url='https://breachspid
 The key is held privately: it never appears in `repr()`, `str()`, logs, or any
 exception message.
 
+### Integration testing keys (for partners building an integration)
+
+Partners building a connector, workflow or product on BreachSpider get complimentary integration testing access:
+register at [breachspider.com/developers/start?for=partner](https://breachspider.com/developers/start?for=partner),
+tell your BreachSpider contact the email you used, and make your keys at
+[breachspider.com/developers/billing](https://breachspider.com/developers/billing) once the access is approved.
+Full guide: [Integration testing access](https://breachspider.com/docs/integrations/integration-testing/).
+
+* **Limits:** 30 days, 5,000 device checks, 200 devices per request (25 Windows hosts), 30 requests a minute,
+  2 active keys. No payment method, never charged, never converted to a paid plan.
+* **Works with these SDK calls:** `correlate.correlate()` and `correlate.check()`, `cves.get()`, `cves.search()`,
+  `cves.kev()`, `catalog.vendors()` and `catalog.products()`, `windows.check()` and `windows.check_changes()`,
+  `environments.list()`, and with read-write access and a read-write key, `environments.create()` and
+  `environments.add_asset()` (1 environment, 200 assets).
+* **Not included:** batch jobs (`batches`), lifecycle and firmware data, stored results, reports and every other
+  route. These raise `ScopeError` with `code == "INTEGRATION_SCOPE"` before any work or charge; `e.reason` says
+  what to change (see [Error handling](#error-handling)).
+
 ## The primary workflow: vendor → products → CVEs
 
 ```python
@@ -251,7 +269,7 @@ except NotFoundError as e:
 | `UnknownParameterError` | 400 | `accepted_parameters`, `unknown_parameters` |
 | `AuthenticationError` | 401 | |
 | `InsufficientScopeError` | 403 | `required_scope`, `current_scopes` |
-| `ScopeError` | 403 | `code` is `PARTNER_SCOPE` or `TRIAL_SCOPE` |
+| `ScopeError` | 403 | `code` is `PARTNER_SCOPE`, `TRIAL_SCOPE` or `INTEGRATION_SCOPE`; `reason` (integration testing keys) is `route_not_included`, `key_read_only` or `account_read_only` |
 | `TrialEndedError` | 403 | `reason` (`expired` or `ended`), `ended_at`, `contact_url` |
 | `CapExceededError` | 403 | `resource`, `limit`, `current`, `tier` |
 | `NotFoundError` | 404 | `detail` |
@@ -270,8 +288,8 @@ from breachspider import (BatchTooLargeError, ForbiddenError, ScopeError, TrialE
 
 try:
     result = bs.windows.check(hosts)
-except ScopeError as e:          # this key cannot call this endpoint (PARTNER_SCOPE / TRIAL_SCOPE)
-    print("needs a different key:", e.message)
+except ScopeError as e:          # this key cannot call this endpoint (PARTNER_SCOPE / TRIAL_SCOPE / INTEGRATION_SCOPE)
+    print("not allowed for this key:", e.code, e.reason, e.action, e.message)
 except TrialEndedError as e:     # trial expired or ended
     print("trial over:", e.reason, e.contact_url)
 except UsageLimitError as e:     # monthly or trial asset checks used up; nothing was processed

@@ -126,7 +126,7 @@ def test_429_exhausts_retries_then_raises(client):
 
 
 @responses.activate
-@pytest.mark.parametrize("code", ["PARTNER_SCOPE", "TRIAL_SCOPE"])
+@pytest.mark.parametrize("code", ["PARTNER_SCOPE", "TRIAL_SCOPE", "INTEGRATION_SCOPE"])
 def test_403_scope_codes_raise_scope_error(client, code):
     responses.add(responses.GET, CVES, json=error_body(code, "This key can call ... only."), status=403)
     with pytest.raises(exc.ScopeError) as ei:
@@ -263,3 +263,26 @@ def test_413_batch_too_large_both_shapes(client, code):
     with pytest.raises(exc.BatchTooLargeError) as ei:
         client.request("POST", "/assets/correlate-cves", json={"assets": []})
     assert ei.value.max == 200 and ei.value.received == 201 and ei.value.code == code
+
+
+@responses.activate
+@pytest.mark.parametrize("reason,action", [("route_not_included", "contact_us"), ("key_read_only", "use_different_key"),
+                                           ("account_read_only", "contact_us")])
+def test_integration_scope_reason_and_guidance(client, slept, reason, action):
+    """0.5.3: INTEGRATION_SCOPE is a ScopeError (was a plain ForbiddenError) and carries the API's reason."""
+    detail = {"code": "INTEGRATION_SCOPE", "error": "integration_scope", "reason": reason, "message": "no"}
+    responses.add(responses.GET, CVES, status=403, json=guided("INTEGRATION_SCOPE", "no", False, action, detail=detail))
+    with pytest.raises(exc.ForbiddenError) as ei:          # code written for 0.5.2 still catches it
+        list(client.cves.search())
+    e = ei.value
+    assert isinstance(e, exc.ScopeError) and e.code == "INTEGRATION_SCOPE" and e.reason == reason
+    assert (e.retryable, e.action) == (False, action) and len(responses.calls) == 1 and slept == []
+
+
+@responses.activate
+def test_scope_error_reason_is_none_without_detail(client):
+    """An older API (no reason) or another scope code: reason is None, never an exception."""
+    responses.add(responses.GET, CVES, status=403, json=error_body("INTEGRATION_SCOPE", "no"))
+    with pytest.raises(exc.ScopeError) as ei:
+        list(client.cves.search())
+    assert ei.value.reason is None

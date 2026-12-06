@@ -362,7 +362,7 @@ class Client:
         if status == 401:
             return exc.AuthenticationError(message, **kw)
         if status == 403:
-            if code in ("PARTNER_SCOPE", "TRIAL_SCOPE"):
+            if code in exc.ScopeError.CODES:
                 return exc.ScopeError(message, **kw)
             if code == "TRIAL_ENDED":
                 return exc.TrialEndedError(message, **kw)
