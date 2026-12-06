@@ -126,7 +126,7 @@ def test_429_exhausts_retries_then_raises(client):
 
 
 @responses.activate
-@pytest.mark.parametrize("code", ["PARTNER_SCOPE", "TRIAL_SCOPE", "INTEGRATION_SCOPE"])
+@pytest.mark.parametrize("code", ["PARTNER_SCOPE", "TRIAL_SCOPE", "INTEGRATION_SCOPE", "PLAN_NO_BATCH"])
 def test_403_scope_codes_raise_scope_error(client, code):
     responses.add(responses.GET, CVES, json=error_body(code, "This key can call ... only."), status=403)
     with pytest.raises(exc.ScopeError) as ei:

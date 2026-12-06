@@ -3,6 +3,14 @@
 All notable changes to the BreachSpider Python SDK. This project follows [Semantic Versioning](https://semver.org/);
 while the major version is 0, a minor release may include behavior changes, and they are listed first.
 
+## 0.5.4 (2026-12-06)
+
+### Changed
+- A 403 `PLAN_NO_BATCH` (a key on a plan without batch jobs, such as Developer, submitting a batch) now raises
+  `ScopeError`, like the other scope refusals. It used to raise a plain `ForbiddenError`. `ScopeError` is a subclass of
+  `ForbiddenError`, so existing `except ForbiddenError` code still catches it. The key itself is valid; batch jobs are
+  included from the Professional plan.
+
 ## 0.5.3 (2026-12-06)
 
 ### Changed

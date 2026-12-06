@@ -178,7 +178,7 @@ class ScopeError(ForbiddenError):
     ``ScopeError`` is a subclass of :class:`ForbiddenError`, so ``except ForbiddenError`` still catches it.
     """
 
-    CODES = ("PARTNER_SCOPE", "TRIAL_SCOPE", "INTEGRATION_SCOPE")
+    CODES = ("PARTNER_SCOPE", "TRIAL_SCOPE", "INTEGRATION_SCOPE", "PLAN_NO_BATCH")
 
     @property
     def reason(self) -> "Optional[str]":
