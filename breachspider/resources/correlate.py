@@ -53,7 +53,8 @@ class Correlate(_Resource):
         cve_page: Optional[int] = None,
         cve_page_size: Optional[int] = None,
     ) -> CorrelateResponse:
-        """Correlate up to 200 assets in one call.
+        """Correlate up to 200 assets in one call, within your plan's per-request limit
+        (free trial 25, Developer 25, Professional 100, Business 200; more devices in one call returns a 413 error).
 
         Each asset is a dict with ``asset_id``, ``vendor``, ``product`` and optionally ``version``,
         ``firmware_version`` (used for matching when ``version`` is empty) and ``product_type``.
@@ -75,7 +76,8 @@ class Correlate(_Resource):
 
     def check(self, assets: Iterable[Dict[str, Any]], *, min_confidence: Optional[str] = None) -> List[CheckResult]:
         """Staleness check: send each asset with the ``result_hash`` you stored; only assets that come back
-        ``changed`` need a fresh :meth:`correlate` call. Up to 200 assets per call. The server recomputes each distinct
+        ``changed`` need a fresh :meth:`correlate` call. Up to 200 assets per call, within your plan's per-request
+        limit (free trial 25, Developer 25, Professional 100, Business 200). The server recomputes each distinct
         device (about 0.2 s each; identical devices are computed once), so 200 distinct devices take roughly 40 s: this
         call uses a 90 s timeout. After a timeout (:class:`~breachspider.exceptions.RequestTimeoutError`) send batches
         of at most 50.

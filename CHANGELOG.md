@@ -3,6 +3,13 @@
 All notable changes to the BreachSpider Python SDK. This project follows [Semantic Versioning](https://semver.org/);
 while the major version is 0, a minor release may include behavior changes, and they are listed first.
 
+## 0.5.5 (2026-12-07)
+
+### Documentation
+- `correlate.correlate()` and `correlate.check()` docstrings now state the per-request limit of each plan: free trial
+  25, Developer 25, Professional 100, Business 200 devices per call. They used to say only "up to 200", which is the
+  Business limit. No code change.
+
 ## 0.5.4 (2026-12-06)
 
 ### Changed
