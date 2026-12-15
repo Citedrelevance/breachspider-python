@@ -3,6 +3,14 @@
 All notable changes to the BreachSpider Python SDK. This project follows [Semantic Versioning](https://semver.org/);
 while the major version is 0, a minor release may include behavior changes, and they are listed first.
 
+## 0.5.6 (2026-12-15)
+
+### Documentation
+- Keys: API plan customers make, rotate and revoke keys on the developer dashboard
+  (breachspider.com/developers/billing). The README no longer sends them to a web app screen.
+- The deprecation warning for `watchlist`, `reports` and tickets, and the Windows guide, no longer refer to the web
+  app. No code behavior changed.
+
 ## 0.5.5 (2026-12-07)
 
 ### Documentation

@@ -168,7 +168,7 @@ section 7. Same validation, processing and response as the JSON call. See [`exam
 
 `POST /api/v2/assets/check-windows` returns the same per-CVE decisions as `POST /api/v2/assets/correlate`, made by
 the same code, but stores nothing: no asset, host facts, result or finding is saved, and no environment is needed.
-Use it when you want answers without history; use stored mode when you want the history and the web app.
+This is the mode for API plans. Stored mode needs an environment, which API plans do not include.
 
 | | Stored mode (`/correlate`) | Stateless mode (`/check-windows`) |
 |---|---|---|

@@ -14,8 +14,8 @@ HTTP client.
 - Typed exceptions that surface the API's own helpful error messages.
 - The API key is never printed, logged, or included in an exception.
 - **0.5.x:** a 90 s minimum timeout for device checks, a POST that times out is not retried
-  (`RequestTimeoutError`, send smaller batches), and per-request timeouts. Web app routes that are not part of the
-  documented API (`watchlist`, `reports`, tickets) are deprecated.
+  (`RequestTimeoutError`, send smaller batches), and per-request timeouts. Routes that are not part of the documented
+  API (`watchlist`, `reports`, tickets) are deprecated.
 - **0.4.0:** asynchronous batch jobs (`client.batches`) for up to 5,000 devices or 1,000 Windows hosts.
 - **0.3.x:** cited source references on every CVE (vendor advisories, government ICS advisories, the CVE.org
   record), stateless Windows checks, `status_hash` for cheap repeat checks, and retries that follow the API's
@@ -68,7 +68,8 @@ Monthly plans cover every integration: [see plans and pricing](https://breachspi
 
 Use a real API key (`bs_live_…`) for production. Start a free trial key at
 [breachspider.com/developers/start](https://breachspider.com/developers/start), or ask about partner keys through
-"Talk to us" on [breachspider.com/developers](https://breachspider.com/developers). Organizations with dashboard access can also create keys under **Integrations → API Keys**.
+"Talk to us" on [breachspider.com/developers](https://breachspider.com/developers). API plan customers create, rotate and revoke keys on the developer dashboard at
+[breachspider.com/developers/billing](https://breachspider.com/developers/billing).
 
 ```python
 import os
@@ -433,10 +434,9 @@ with a key.
 
 ### Not part of the API (deprecated in 0.5.0)
 
-`client.watchlist`, `client.reports` and `environments.tickets()` / `environments.create_ticket()` call web app
+`client.watchlist`, `client.reports` and `environments.tickets()` / `environments.create_ticket()` call internal
 routes, not the documented API (https://breachspider.com/docs/api/overview/). They still answer today and now emit a
-`DeprecationWarning`; once API keys are limited to the documented API they will be refused (`403 NOT_IN_API`). Use the
-web app for watchlists, reports and change tickets.
+`DeprecationWarning`; once API keys are limited to the documented API they will be refused (`403 NOT_IN_API`).
 
 ## Honest limits
 

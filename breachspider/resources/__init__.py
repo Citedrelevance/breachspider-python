@@ -17,7 +17,7 @@ class _Resource:
 
 
 def _not_in_api(what: str) -> None:
-    """These calls use web app routes, not the documented API (https://breachspider.com/docs/api/overview/). They
+    """These calls use internal routes, not the documented API (https://breachspider.com/docs/api/overview/). They
     still answer today; once API keys are limited to the documented API they will be refused (403 NOT_IN_API)."""
-    warnings.warn(f"{what} is not part of the BreachSpider API and will stop working with API keys; use the web app "
+    warnings.warn(f"{what} is not part of the BreachSpider API and will stop working with API keys "
                   "(see https://breachspider.com/docs/api/overview/).", DeprecationWarning, stacklevel=3)
