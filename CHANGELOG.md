@@ -3,6 +3,17 @@
 All notable changes to the BreachSpider Python SDK. This project follows [Semantic Versioning](https://semver.org/);
 while the major version is 0, a minor release may include behavior changes, and they are listed first.
 
+## 0.6.0 (2026-12-16)
+
+### Added
+- `client.sbom` for the new SBOM endpoints: `correlate()` (`POST /api/v1/assets/correlate-sbom`), `to_assets()`
+  (`POST /api/v1/assets/sbom-to-assets`, no device checks), and `iter_correlate()` / `correlate_all()` for SBOMs over
+  your plan's per-request limit (reads the SBOM once, then checks the unique components in groups). Accepts a dict,
+  a file path, JSON text or bytes; XML and SPDX tag-value documents are refused client-side with a clear message.
+- Models `SbomCorrelateResponse` (adds `sbom` and `skipped`) and `SbomConversion`; `CorrelateResult.sbom_components`.
+- Warning code `FIX_PLAN_NOT_COMPUTED`: for products with a very long vulnerability history (the Linux kernel) the
+  API returns every CVE with its own fix but no `fix_plan`.
+
 ## 0.5.6 (2026-12-15)
 
 ### Documentation

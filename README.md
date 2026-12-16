@@ -360,6 +360,29 @@ Filters: `confirmed_only`, `known_exploited_only`, `fix_available_only`. `result
 or page; use `bs.correlate.check(...)` to re-correlate only what changed. Send `status_hash` too to learn when
 a status changed (known-exploited, lifecycle, firmware currency) with the same findings. Guide: [docs/correlate.md](docs/correlate.md).
 
+## SBOM input (CycloneDX and SPDX)
+
+Send a software bill of materials as it is: CycloneDX JSON (1.2 to 1.6), SPDX JSON (2.2, 2.3) or SPDX 3.0 JSON-LD.
+Each unique component (vendor, product, version, read from its CPE, supplier, package group or name) is checked like
+a device, and each result lists the SBOM components it covers. Nothing is stored server-side; people, email addresses
+and network identifiers in the SBOM are never used or echoed.
+
+```python
+resp = bs.sbom.correlate("firmware.cdx.json")    # a path, JSON text, bytes or a dict
+for r in resp.results:
+    print(r.status, len(r.cves), [c["name"] for c in r.sbom_components])
+print(resp.sbom["components_total"], resp.skipped)
+
+conv = bs.sbom.to_assets("big.spdx.json")        # free: asset records only, for batch jobs or correlate
+for part in bs.sbom.iter_correlate("big.spdx.json", chunk_size=100):
+    ...                                          # groups of your plan's per-request limit
+```
+
+One device check per unique component (`to_assets` uses none). Per request: free trial and Developer 25,
+Professional 100, Business 200 unique components. Coverage is strongest for industrial devices, firmware, operating
+systems and components with a CPE; general application libraries (npm, Maven, PyPI packages) are often unresolved,
+and an unresolved component is reported as unresolved, never as clean. Guide: https://breachspider.com/docs/api/sbom/
+
 ## Windows patch level (API v2)
 
 Send Windows build and KB facts; get confirmed open / cleared / needs review per CVE from Microsoft's own data, with

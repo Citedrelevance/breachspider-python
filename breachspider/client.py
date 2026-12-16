@@ -148,6 +148,7 @@ class Client:
         from .resources.correlate import Correlate
         from .resources.windows import Windows
         from .resources.batches import Batches
+        from .resources.sbom import Sbom
 
         self.cves = CVEs(self)
         self.catalog = Catalog(self)
@@ -157,6 +158,7 @@ class Client:
         self.correlate = Correlate(self)      # API v1: stateless asset -> CVE correlation
         self.windows = Windows(self)          # API v2: Windows patch-level results
         self.batches = Batches(self)          # async batch jobs: devices (v1) and stateless Windows hosts (v2)
+        self.sbom = Sbom(self)                # SBOM input: CycloneDX / SPDX documents checked component by component
 
     # -- constructors -------------------------------------------------------
 

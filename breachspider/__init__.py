@@ -32,6 +32,8 @@ from .models import (
     CorrelateResult,
     CorrelateResponse,
     CheckResult,
+    SbomCorrelateResponse,
+    SbomConversion,
     WindowsCVE,
     WindowsHostResult,
     RejectedHost,
@@ -70,6 +72,8 @@ __all__ = [
     "Client",
     "Quota",
     "BatchJob",
+    "SbomCorrelateResponse",
+    "SbomConversion",
     # models
     "CVE",
     "Vendor",

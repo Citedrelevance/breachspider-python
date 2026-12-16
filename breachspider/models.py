@@ -454,6 +454,11 @@ class CorrelateResult:
     def warning_codes(self) -> list:
         return [w.get("code") for w in self.warnings]
 
+    @property
+    def sbom_components(self) -> list:
+        """SBOM input: the SBOM entries this result covers (``client.sbom``); empty for ordinary device checks."""
+        return list(self.raw.get("sbom_components") or [])
+
 
 @dataclass
 class CorrelateResponse:
@@ -473,6 +478,54 @@ class CorrelateResponse:
                    summary=dict(data.get("summary") or {}),
                    fix_summary=[FixSummaryItem.from_dict(x) for x in (data.get("fix_summary") or [])],
                    meta=dict(body.get("meta") or {}), request_id=_get(body, "api.request_id"), raw=body)
+
+
+@dataclass
+class SbomCorrelateResponse(CorrelateResponse):
+    """A ``correlate-sbom`` response: the ``correlate-cves`` response plus ``sbom`` (format, spec_version,
+    components_total, components_mapped, components_skipped, unique_assets, skipped)."""
+
+    sbom: Dict[str, Any] = field(default_factory=dict)
+
+    @classmethod
+    def from_dict(cls, body: Dict[str, Any]) -> "SbomCorrelateResponse":
+        base = CorrelateResponse.from_dict(body)
+        return cls(results=base.results, summary=base.summary, fix_summary=base.fix_summary, meta=base.meta,
+                   request_id=base.request_id, raw=base.raw, sbom=dict((body.get("data") or {}).get("sbom") or {}))
+
+    @property
+    def skipped(self) -> list:
+        """SBOM components that were not checked, each with ``reason``."""
+        return list(self.sbom.get("skipped") or [])
+
+
+@dataclass
+class SbomConversion:
+    """A ``sbom-to-assets`` response: ``assets`` (ready for correlate-cves or batch jobs), ``components`` (each SBOM
+    entry with the ``asset_id`` it maps to), ``skipped``, and the document summary."""
+
+    format: Optional[str] = None
+    spec_version: Optional[str] = None
+    components_total: int = 0
+    components_mapped: int = 0
+    components_skipped: int = 0
+    unique_assets: int = 0
+    assets: list = field(default_factory=list)
+    components: list = field(default_factory=list)
+    skipped: list = field(default_factory=list)
+    request_id: Optional[str] = None
+    raw: Dict[str, Any] = field(default_factory=dict, repr=False)
+
+    @classmethod
+    def from_dict(cls, body: Dict[str, Any]) -> "SbomConversion":
+        d = body.get("data") or {}
+        return cls(format=d.get("format"), spec_version=d.get("spec_version"),
+                   components_total=int(d.get("components_total") or 0),
+                   components_mapped=int(d.get("components_mapped") or 0),
+                   components_skipped=int(d.get("components_skipped") or 0),
+                   unique_assets=int(d.get("unique_assets") or 0), assets=list(d.get("assets") or []),
+                   components=list(d.get("components") or []), skipped=list(d.get("skipped") or []),
+                   request_id=_get(body, "api.request_id"), raw=body)
 
 
 @dataclass
